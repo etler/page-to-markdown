@@ -2,6 +2,7 @@ import "@/popup/popup.css";
 
 import { capturePageSnapshot } from "@/lib/capture";
 import { downloadMarkdown } from "@/lib/download";
+import type { SummarizeMessage } from "@/background";
 import { extractMarkdown } from "@/lib/extract";
 import type { PageSnapshot } from "@/lib/types";
 
@@ -15,6 +16,7 @@ function requireElement<TElement extends Element>(element: TElement | null, sele
 
 const copyButton = requireElement(document.querySelector<HTMLButtonElement>("#copy-button"), "#copy-button");
 const downloadButton = requireElement(document.querySelector<HTMLButtonElement>("#download-button"), "#download-button");
+const summarizeButton = requireElement(document.querySelector<HTMLButtonElement>("#summarize-button"), "#summarize-button");
 const markdownOutput = requireElement(document.querySelector<HTMLTextAreaElement>("#markdown-output"), "#markdown-output");
 const status = requireElement(document.querySelector<HTMLParagraphElement>("#status"), "#status");
 let markdownTitle = "";
@@ -29,6 +31,7 @@ function renderResult(markdown: string, title: string): void {
   markdownOutput.value = markdown;
   copyButton.disabled = false;
   downloadButton.disabled = false;
+  summarizeButton.disabled = false;
 }
 
 async function tryAutoCopy(markdown: string): Promise<boolean> {
@@ -68,6 +71,7 @@ async function handleConvertClick(): Promise<void> {
   setStatus("Capturing the current tab...");
   copyButton.disabled = true;
   downloadButton.disabled = true;
+  summarizeButton.disabled = true;
 
   try {
     const snapshot = await captureActiveTabSnapshot();
@@ -101,12 +105,26 @@ function handleDownloadClick(): void {
   setStatus("Markdown downloaded.");
 }
 
+function handleSummarizeClick(): void {
+  if (markdownOutput.value.length === 0) {
+    return;
+  }
+
+  const message: SummarizeMessage = { type: "summarize-with-claude", markdown: markdownOutput.value };
+  void chrome.runtime.sendMessage(message);
+  setStatus("Opening Claude to summarize...");
+}
+
 copyButton.addEventListener("click", () => {
   void handleCopyClick();
 });
 
 downloadButton.addEventListener("click", () => {
   handleDownloadClick();
+});
+
+summarizeButton.addEventListener("click", () => {
+  handleSummarizeClick();
 });
 
 void handleConvertClick();

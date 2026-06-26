@@ -1,0 +1,14 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path
+    d="M14 6C14 2.68629 16.6863 0 20 0H82L114 32V122C114 125.314 111.314 128 108 128H20C16.6863 128 14 125.314 14 122V6Z"
+    fill="#C25B2A"
+  />
+  <path d="M82 0V24C82 28.4183 85.5817 32 90 32H114" fill="#E49063"/>
+  <path
+    d="M64 26V82M64 82L42 60M64 82L86 60M40 102H88"
+    stroke="#FFF8F1"
+    stroke-width="12"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>
