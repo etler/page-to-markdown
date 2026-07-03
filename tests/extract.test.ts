@@ -29,6 +29,7 @@ describe("extractMarkdown", () => {
 
     expect(result.title).toBe("Testing Article");
     expect(result.markdown).toContain("# Readable Pages Need Structure");
+    expect(result.markdown).toContain("Source: https://example.com/posts/testing-article");
     expect(result.markdown).toContain("## Why it helps");
     expect(result.markdown).toContain("- Keeps headings");
     expect(result.markdown).toContain("```");

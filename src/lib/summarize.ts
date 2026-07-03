@@ -1,5 +1,5 @@
 const SUMMARY_INSTRUCTIONS =
-  "Summarize the Markdown below. Keep every header exactly as written, but replace the content under each header with a concise bullet-point summary.\n\n";
+  "Summarize the Markdown below. Keep every header exactly as written, but replace the content under each header with a concise bullet-point summary. Include the page URL from the Source line in your summary output.\n\n";
 
 // ponytail: selectors track claude.ai's current DOM (ProseMirror editor + Send button);
 // update both if the page markup changes.

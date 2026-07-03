@@ -34,7 +34,7 @@ export function extractMarkdown(snapshot: PageSnapshot): ExtractedMarkdown {
   }
 
   const articleBodyMarkdown = convertHtmlToMarkdown(articleContent);
-  const markdown = [`# ${articleTitle}`, articleByline, articleBodyMarkdown]
+  const markdown = [`# ${articleTitle}`, `Source: ${snapshot.url}`, articleByline, articleBodyMarkdown]
     .filter((part): part is string => part != null && part.length > 0)
     .join("\n\n");
 
