@@ -1,12 +1,11 @@
-import { openClaudeSummary } from "@/lib/summarize";
+import { openSummary } from "@/lib/summarize";
+import type { SummaryService } from "@/lib/summarize";
 
-export type SummarizeMessage = {
-  readonly type: "summarize-with-claude";
+export interface SummarizeMessage {
   readonly markdown: string;
-};
+  readonly service: SummaryService;
+}
 
 chrome.runtime.onMessage.addListener((message: SummarizeMessage) => {
-  if (message.type === "summarize-with-claude") {
-    void openClaudeSummary(message.markdown);
-  }
+  void openSummary(message.markdown, message.service).catch(console.error);
 });

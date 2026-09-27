@@ -2,6 +2,8 @@
 
 Chrome Manifest V3 extension that captures the current tab, isolates the main readable content, and converts it to Markdown.
 
+Click the service logo to summarize the Markdown. The attached caret opens a dropdown with ChatGPT, Claude, and Gemini; choosing a service updates the logo. ChatGPT is selected by default each time the popup opens. Sign in to your chosen service before using it.
+
 ## Stack
 
 - TypeScript

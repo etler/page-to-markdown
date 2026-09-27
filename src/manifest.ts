@@ -4,7 +4,7 @@ const manifest = {
   version: "0.1.0",
   description: "Extract the main content from the current page and convert it to Markdown.",
   permissions: ["activeTab", "scripting", "clipboardWrite"],
-  host_permissions: ["https://claude.ai/*"],
+  host_permissions: ["https://chatgpt.com/*", "https://claude.ai/*", "https://gemini.google.com/*"],
   background: {
     service_worker: "src/background.ts",
     type: "module",

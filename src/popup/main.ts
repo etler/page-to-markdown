@@ -1,9 +1,10 @@
 import "@/popup/popup.css";
 
+import type { SummarizeMessage } from "@/background";
 import { capturePageSnapshot } from "@/lib/capture";
 import { downloadMarkdown } from "@/lib/download";
-import type { SummarizeMessage } from "@/background";
 import { extractMarkdown } from "@/lib/extract";
+import { SUMMARY_SERVICES } from "@/lib/summarize";
 import type { PageSnapshot } from "@/lib/types";
 
 function requireElement<TElement extends Element>(element: TElement | null, selector: string): TElement {
@@ -17,9 +18,22 @@ function requireElement<TElement extends Element>(element: TElement | null, sele
 const copyButton = requireElement(document.querySelector<HTMLButtonElement>("#copy-button"), "#copy-button");
 const downloadButton = requireElement(document.querySelector<HTMLButtonElement>("#download-button"), "#download-button");
 const summarizeButton = requireElement(document.querySelector<HTMLButtonElement>("#summarize-button"), "#summarize-button");
+const serviceSelect = requireElement(document.querySelector<HTMLSelectElement>("#summary-service"), "#summary-service");
 const markdownOutput = requireElement(document.querySelector<HTMLTextAreaElement>("#markdown-output"), "#markdown-output");
 const status = requireElement(document.querySelector<HTMLParagraphElement>("#status"), "#status");
 let markdownTitle = "";
+
+serviceSelect.replaceChildren(...SUMMARY_SERVICES.map(({ name }) => new Option(name, name)));
+
+function updateSummaryLabel(): void {
+  const label = `Summarize with ${serviceSelect.value}`;
+  summarizeButton.setAttribute("aria-label", label);
+  summarizeButton.title = label;
+  summarizeButton.dataset.service = serviceSelect.value;
+}
+
+serviceSelect.addEventListener("change", updateSummaryLabel);
+updateSummaryLabel();
 
 function setStatus(message: string): void {
   status.textContent = message;
@@ -105,14 +119,21 @@ function handleDownloadClick(): void {
   setStatus("Markdown downloaded.");
 }
 
-function handleSummarizeClick(): void {
-  if (markdownOutput.value.length === 0) {
+async function handleSummarizeClick(): Promise<void> {
+  const service = SUMMARY_SERVICES.find(({ name }) => name === serviceSelect.value);
+
+  if (markdownOutput.value.length === 0 || service == null) {
     return;
   }
 
-  const message: SummarizeMessage = { type: "summarize-with-claude", markdown: markdownOutput.value };
-  void chrome.runtime.sendMessage(message);
-  setStatus("Opening Claude to summarize...");
+  const message: SummarizeMessage = { markdown: markdownOutput.value, service: service.name };
+  setStatus(`Opening ${service.name} to summarize...`);
+
+  try {
+    await chrome.runtime.sendMessage(message);
+  } catch {
+    setStatus(`Unable to open ${service.name}. Please try again.`);
+  }
 }
 
 copyButton.addEventListener("click", () => {
@@ -124,7 +145,7 @@ downloadButton.addEventListener("click", () => {
 });
 
 summarizeButton.addEventListener("click", () => {
-  handleSummarizeClick();
+  void handleSummarizeClick();
 });
 
 void handleConvertClick();

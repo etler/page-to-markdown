@@ -23,6 +23,7 @@ body {
 }
 
 button,
+select,
 textarea {
   font: inherit;
 }
@@ -62,6 +63,7 @@ textarea {
 
 .icon-button {
   display: grid;
+  flex-shrink: 0;
   place-items: center;
   width: 44px;
   height: 44px;
@@ -97,6 +99,78 @@ textarea {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+}
+
+.summary-action {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.summary-action .icon-button {
+  border-radius: 999px 0 0 999px;
+}
+
+.summary-action .icon-button:hover {
+  transform: none;
+}
+
+#summary-logo {
+  width: 20px;
+  height: 20px;
+  background: currentColor;
+  mask: var(--service-logo) center / contain no-repeat;
+}
+
+#summarize-button[data-service="ChatGPT"] {
+  --service-logo: url("../assets/logos/openai.svg");
+}
+
+#summarize-button[data-service="Claude"] {
+  --service-logo: url("../assets/logos/claude.svg");
+}
+
+#summarize-button[data-service="Gemini"] {
+  --service-logo: url("../assets/logos/gemini.svg");
+}
+
+.service-picker {
+  position: relative;
+  width: 32px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-left: 0;
+  border-radius: 0 999px 999px 0;
+  background: var(--surface);
+}
+
+.service-picker::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: 10px;
+  width: 7px;
+  height: 7px;
+  border-right: 1.8px solid currentColor;
+  border-bottom: 1.8px solid currentColor;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+/* The native select owns interaction and its named options; only its closed face is hidden. */
+#summary-service {
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.service-picker:hover {
+  border-color: var(--accent);
+}
+
+.service-picker:has(:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 #status {

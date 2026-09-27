@@ -30,14 +30,14 @@
             <path d="M5 19h14" />
           </svg>
         </button>
-        <button id="summarize-button" class="icon-button" type="button" disabled aria-label="Summarize with Claude" title="Summarize with Claude">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M6 21 17 10l-3-3L3 18z" />
-            <path d="m14 7 3 3" />
-            <path d="M18 3v4" />
-            <path d="M16 5h4" />
-          </svg>
-        </button>
+        <div class="summary-action" role="group" aria-label="Summarize Markdown">
+          <button id="summarize-button" class="icon-button" type="button" disabled aria-label="Summarize Markdown">
+            <span id="summary-logo" aria-hidden="true"></span>
+          </button>
+          <div class="service-picker">
+            <select id="summary-service" name="summary-service" aria-label="Summary service" title="Choose summary service"></select>
+          </div>
+        </div>
       </div>
     </main>
   </body>
